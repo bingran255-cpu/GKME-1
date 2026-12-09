@@ -604,6 +604,12 @@
     <string name="i18n_touchpad_mapping" formatted="false">"Touchpad mapping"</string>
     <string name="i18n_touchpad_mode" formatted="false">"Touchpad mode"</string>
     <string name="i18n_touchpad_mouse" formatted="false">"Touchpad (mouse)"</string>
+    <string name="i18n_swipe_pad" formatted="false">"Swipe Pad"</string>
+    <string name="i18n_swipe_pad_left_stick" formatted="false">"Simulate left stick (move)"</string>
+    <string name="i18n_swipe_pad_attack" formatted="false">"Hold-press attack"</string>
+    <string name="i18n_swipe_pad_delay" formatted="false">"Hold delay (ms)"</string>
+    <string name="i18n_swipe_pad_hint" formatted="false">"Swipe = stick output; hold past delay = attack"</string>
+    <string name="i18n_swipe_pad_none" formatted="false">"None"</string>
     <string name="i18n_touchpad_outline_width_0" formatted="true">"Touchpad outline width: %1$d"</string>
     <string name="i18n_travel" formatted="false">"Travel"</string>
     <string name="i18n_trigger" formatted="false">"Trigger"</string>

@@ -601,6 +601,12 @@
     <string name="i18n_touchpad_mapping" formatted="false">"Сопоставление тачпада"</string>
     <string name="i18n_touchpad_mode" formatted="false">"Режим тачпада"</string>
     <string name="i18n_touchpad_mouse" formatted="false">"Тачпад (мышь)"</string>
+    <string name="i18n_swipe_pad" formatted="false">"Свайп-пад"</string>
+    <string name="i18n_swipe_pad_left_stick" formatted="false">"Левый стик (движение)"</string>
+    <string name="i18n_swipe_pad_attack" formatted="false">"Атака (удержание)"</string>
+    <string name="i18n_swipe_pad_delay" formatted="false">"Задержка (ms)"</string>
+    <string name="i18n_swipe_pad_hint" formatted="false">"Свайп = стик; удержить дольше задержки = атака"</string>
+    <string name="i18n_swipe_pad_none" formatted="false">"Нет"</string>
     <string name="i18n_touchpad_outline_width_0" formatted="true">"Ширина обводки тачпада: %1$d"</string>
     <string name="i18n_travel" formatted="false">"Ход"</string>
     <string name="i18n_trigger" formatted="false">"Триггер"</string>

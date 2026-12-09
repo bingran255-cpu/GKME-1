@@ -802,6 +802,14 @@ internal fun MainActivity.addControl(entry: CtrlEntry) {
             a.setupMousepadView(mp)
             mp
         }
+        entry.isSwipePad -> {
+            com.zyz4.gkme.view.SwipePadView(a).apply {
+                id = View.generateViewId(); tag = id
+                onStickMoved = { sx, sy -> if (side == 0) a.viewModel.onLeftStick(sx, sy) else a.viewModel.onRightStick(sx, sy) }
+                onAttackDown = { if (attackBit != 0) { a.viewModel.onButtonDown(attackBit); a.viewModel.triggerHapticPress() } }
+                onAttackUp = { if (attackBit != 0) { a.viewModel.onButtonUp(attackBit); a.viewModel.triggerHapticRelease() } }
+            }
+        }
         entry.isDpadPad -> a.createDpadPadView(id)
         entry.isKeypad -> a.createCustomKeypadView(id)
         entry.isKeyboard -> {
@@ -935,6 +943,7 @@ internal fun MainActivity.addControl(entry: CtrlEntry) {
             lockAspect = entry.lockAspect,
             isCustom = entry.isCustom,
             isMacro = entry.isMacro,
+            isSwipePad = entry.isSwipePad,
             customText = when {
                 entry.isMacro -> ButtonPosition.MACRO_BUTTON_DEFAULT_TEXT
                 else -> mouseTexts[entry.baseId] ?: ButtonPosition.CUSTOM_BUTTON_DEFAULT_TEXT
@@ -948,7 +957,7 @@ internal fun MainActivity.addControl(entry: CtrlEntry) {
         a.gamepadLayout.addView(view)
         a.gamepadLayout.addButtonPosition(pos)
 
-        if (!entry.isTouchpad && !entry.isMousepad && !entry.isDpadPad && !entry.isKeyboard) {
+        if (!entry.isTouchpad && !entry.isMousepad && !entry.isDpadPad && !entry.isKeyboard && !entry.isSwipePad) {
             if (entry.isMacro) {
                 a.setupMacroTouchHandler(view)
             } else if (entry.isCustom) {
@@ -1266,6 +1275,21 @@ internal fun MainActivity.createStandardControlView(pos: ButtonPosition) {
             a.mousepadLabels.add(label)
             a.setupMousepadView(mp)
             mp
+        }
+        entry.isSwipePad -> {
+            com.zyz4.gkme.view.SwipePadView(a).apply {
+                id = View.generateViewId(); tag = pos.id
+                side = pos.swipePadSide
+                attackBit = pos.swipePadAttackBit
+                attackDelayMs = pos.swipePadAttackDelayMs
+                sensitivity = pos.swipePadSensitivity
+                idleOpacity = pos.idleOpacity
+                activeOpacity = pos.activeOpacity
+                label = if (pos.swipePadSide == 0) "L" else "R"
+                onStickMoved = { sx, sy -> if (side == 0) a.viewModel.onLeftStick(sx, sy) else a.viewModel.onRightStick(sx, sy) }
+                onAttackDown = { if (attackBit != 0) { a.viewModel.onButtonDown(attackBit); a.viewModel.triggerHapticPress() } }
+                onAttackUp = { if (attackBit != 0) { a.viewModel.onButtonUp(attackBit); a.viewModel.triggerHapticRelease() } }
+            }
         }
         entry.isDpadPad -> a.createDpadPadView(pos.id)
         entry.isKeypad -> a.createCustomKeypadView(pos.id)

@@ -108,6 +108,16 @@ data class ButtonPosition(
     val macroExclusive: Boolean = false,
     // ── Keyboard control ──
     val isKeyboard: Boolean = false,
+    // ── 滑动摇杆板（swipe pad）：滑动输出到左/右摇杆，长按触发攻击 ──
+    val isSwipePad: Boolean = false,
+    /** 0=左摇杆（移动角色），1=右摇杆（转视角）。默认右。 */
+    val swipePadSide: Int = 1,
+    /** 长按触发的攻击键位（GamepadState 位）；0=不启用。 */
+    val swipePadAttackBit: Int = 0,
+    /** 长按延迟（ms），短于此时间的按压不触发攻击。 */
+    val swipePadAttackDelayMs: Int = 150,
+    /** 滑动灵敏度百分比，100 = 手指位移满量程 1:1。 */
+    val swipePadSensitivity: Int = 100,
 ) {
     /** True when this control is painted as a circle (used by touch hit-testing). */
     val isCircleShape: Boolean
@@ -177,6 +187,14 @@ data class ButtonPosition(
 
         fun isKeypad(id: String): Boolean =
             id.substringBefore("_") == KEYPAD_BASE_ID
+
+        const val SWIPE_PAD_BASE_ID = "swipePad"
+
+        /** 该 id 是否为滑动摇杆板控件。 */
+        fun isSwipePad(id: String): Boolean {
+            val baseId = id.substringBefore("_")
+            return baseId == SWIPE_PAD_BASE_ID
+        }
 
         /** 按区域索引顺序返回所有可绑定方向（不含中心）。8 方向模式才包含斜向。 */
         fun keypadDirectionIndices(eightWay: Boolean): List<Int> =

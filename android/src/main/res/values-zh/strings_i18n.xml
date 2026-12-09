@@ -604,6 +604,12 @@
     <string name="i18n_touchpad_mapping" formatted="false">"触摸板映射"</string>
     <string name="i18n_touchpad_mode" formatted="false">"触摸板模式"</string>
     <string name="i18n_touchpad_mouse" formatted="false">"触摸板（鼠标）"</string>
+    <string name="i18n_swipe_pad" formatted="false">"滑动摇杆板"</string>
+    <string name="i18n_swipe_pad_left_stick" formatted="false">"模拟左摇杆（移动角色）"</string>
+    <string name="i18n_swipe_pad_attack" formatted="false">"长按攻击键"</string>
+    <string name="i18n_swipe_pad_delay" formatted="false">"长按延迟 (ms)"</string>
+    <string name="i18n_swipe_pad_hint" formatted="false">"滑动=摇杆输出；按住超过延迟=触发攻击，滑动不中断"</string>
+    <string name="i18n_swipe_pad_none" formatted="false">"无"</string>
     <string name="i18n_touchpad_outline_width_0" formatted="true">"触摸板轮廓粗细: %1$d"</string>
     <string name="i18n_travel" formatted="false">"行程"</string>
     <string name="i18n_trigger" formatted="false">"扳机"</string>

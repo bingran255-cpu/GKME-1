@@ -601,6 +601,12 @@
     <string name="i18n_touchpad_mapping" formatted="false">"Mappage du pavé tactile"</string>
     <string name="i18n_touchpad_mode" formatted="false">"Mode pavé tactile"</string>
     <string name="i18n_touchpad_mouse" formatted="false">"Pavé tactile (souris)"</string>
+    <string name="i18n_swipe_pad" formatted="false">"Pavé tactile (joystick)"</string>
+    <string name="i18n_swipe_pad_left_stick" formatted="false">"Stick gauche (déplacement)"</string>
+    <string name="i18n_swipe_pad_attack" formatted="false">"Attaque (appui long)"</string>
+    <string name="i18n_swipe_pad_delay" formatted="false">"Délai d’appui (ms)"</string>
+    <string name="i18n_swipe_pad_hint" formatted="false">"Glisser = sortie stick ; maintenir au-delà du délai = attaque"</string>
+    <string name="i18n_swipe_pad_none" formatted="false">"Aucune"</string>
     <string name="i18n_touchpad_outline_width_0" formatted="true">"Largeur du contour du pavé tactile : %1$d"</string>
     <string name="i18n_travel" formatted="false">"Course"</string>
     <string name="i18n_trigger" formatted="false">"Gâchette"</string>

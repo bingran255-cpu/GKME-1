@@ -1342,6 +1342,64 @@ class FloatingEditorPanel(
             curveBtnRow.addView(btnEnlargeCurve, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
             buttonParamsInner.addView(curveBtnRow, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { bottomMargin = (8f * density).toInt() })
         }
+        // ── 滑动摇杆板（swipe pad）参数 ──
+        if (buttonId.substringBefore("_") == com.zyz4.gkme.model.ButtonPosition.SWIPE_PAD_BASE_ID) {
+            val cbLeftStick = CheckBox(context).apply {
+                text = context.getString(R.string.i18n_swipe_pad_left_stick)
+                setTextColor(-0x444445); textSize = 14f
+                isChecked = button.swipePadSide == 0
+                setOnCheckedChangeListener { _, isChecked ->
+                    currentButton = currentButton?.copy(swipePadSide = if (isChecked) 0 else 1)
+                    currentButton?.let { editorListener?.onButtonUpdated(buttonId, it) }
+                }
+            }
+            buttonParamsInner.addView(cbLeftStick, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = (8f * density).toInt() })
+            addHint(buttonParamsInner, R.string.i18n_swipe_pad_hint)
+
+            val attackRow = LinearLayout(context).apply {
+                orientation = LinearLayout.HORIZONTAL
+                layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = (6f * density).toInt() }
+            }
+            val attackLabel = TextView(context).apply {
+                text = context.getString(R.string.i18n_swipe_pad_attack)
+                setTextColor(-0x444445); textSize = 14f
+                gravity = Gravity.CENTER_VERTICAL
+            }
+            attackRow.addView(attackLabel, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+            val attackLabels = listOf(
+                context.getString(R.string.i18n_swipe_pad_none),
+                "A", "B", "X", "Y", "LB", "RB", "L3", "R3"
+            )
+            val attackBits = listOf(
+                0, GamepadState.A, GamepadState.B, GamepadState.X, GamepadState.Y,
+                GamepadState.LB, GamepadState.RB, GamepadState.L3, GamepadState.R3
+            )
+            val attackSpinner = Spinner(context).apply {
+                adapter = ArrayAdapter(context, android.R.layout.simple_spinner_item, attackLabels).also {
+                    it.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+                }
+                setSelection(attackBits.indexOf(button.swipePadAttackBit).coerceAtLeast(0))
+            }
+            attackSpinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+                override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
+                    currentButton = currentButton?.copy(swipePadAttackBit = attackBits[position])
+                    currentButton?.let { editorListener?.onButtonUpdated(buttonId, it) }
+                }
+                override fun onNothingSelected(parent: AdapterView<*>?) {}
+            }
+            attackRow.addView(attackSpinner, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 2f))
+            buttonParamsInner.addView(attackRow)
+
+            val swipeDelay = createSimpleSeekbar(
+                context.getString(R.string.i18n_swipe_pad_delay),
+                button.swipePadAttackDelayMs, 0, 600,
+                { value ->
+                    currentButton = currentButton?.copy(swipePadAttackDelayMs = value)
+                    currentButton?.let { editorListener?.onButtonUpdated(buttonId, it) }
+                }
+            )
+            buttonParamsInner.addView(swipeDelay)
+        }
         if (buttonId == "dpadPad") {
             buildCenterShapeParam(density)
             buildCenterSizeParam()

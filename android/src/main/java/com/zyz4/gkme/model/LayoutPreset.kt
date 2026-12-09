@@ -440,6 +440,14 @@ data class LayoutPreset(
                 if (b.twoFingerSwipeAction != MouseGestureAction.SCROLL) m["twoFingerSwipeAction"] = b.twoFingerSwipeAction.name
                 if (b.threeFingerSwipeAction != MouseGestureAction.SCROLL) m["threeFingerSwipeAction"] = b.threeFingerSwipeAction.name
             }
+            // swipe pad fields
+            if (b.isSwipePad) {
+                m["isSwipePad"] = true
+                if (b.swipePadSide != 1) m["swipePadSide"] = b.swipePadSide
+                if (b.swipePadAttackBit != 0) m["swipePadAttackBit"] = b.swipePadAttackBit
+                if (b.swipePadAttackDelayMs != 150) m["swipePadAttackDelayMs"] = b.swipePadAttackDelayMs
+                if (b.swipePadSensitivity != 100) m["swipePadSensitivity"] = b.swipePadSensitivity
+            }
             // linear trigger fields
             if (b.linearTriggerEnabled) {
                 m["linearTriggerEnabled"] = b.linearTriggerEnabled
