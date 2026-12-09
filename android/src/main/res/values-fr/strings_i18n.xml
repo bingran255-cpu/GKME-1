@@ -609,6 +609,7 @@
     <string name="i18n_swipe_pad_none" formatted="false">"Aucune"</string>
     <string name="i18n_swipe_pad_fullscale" formatted="false">"Rayon de course complète"</string>
     <string name="i18n_swipe_pad_sensitivity" formatted="false">"Sensibilité"</string>
+    <string name="i18n_swipe_pad_gain" formatted="false">"Gain balayage (stick droit)"</string>
     <string name="i18n_touchpad_outline_width_0" formatted="true">"Largeur du contour du pavé tactile : %1$d"</string>
     <string name="i18n_travel" formatted="false">"Course"</string>
     <string name="i18n_trigger" formatted="false">"Gâchette"</string>

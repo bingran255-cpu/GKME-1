@@ -1419,6 +1419,16 @@ class FloatingEditorPanel(
                 }
             )
             buttonParamsInner.addView(swipeSensitivity)
+
+            val swipeGain = createSimpleSeekbar(
+                context.getString(R.string.i18n_swipe_pad_gain),
+                button.swipePadGain, 0, 3000,
+                { value ->
+                    currentButton = currentButton?.copy(swipePadGain = value)
+                    currentButton?.let { editorListener?.onButtonUpdated(buttonId, it) }
+                }
+            )
+            buttonParamsInner.addView(swipeGain)
         }
         if (buttonId == "dpadPad") {
             buildCenterShapeParam(density)

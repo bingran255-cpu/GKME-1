@@ -120,6 +120,8 @@ data class ButtonPosition(
     val swipePadSensitivity: Int = 100,
     /** 满量程半径（占板半径%）：手指从圆心移动到此半径时摇杆到满量程。68≈旧默认；调小放大（小幅滑动即满量程、越过NMS死区），调大缩小。 */
     val swipePadFullScale: Int = 68,
+    /** 右摇杆（视角）相对增量灵敏度：本帧拖动像素 × 此值 = 右摇杆推量。300 起步，按需调。 */
+    val swipePadGain: Int = 300,
 ) {
     /** True when this control is painted as a circle (used by touch hit-testing). */
     val isCircleShape: Boolean

@@ -612,6 +612,7 @@
     <string name="i18n_swipe_pad_none" formatted="false">"無"</string>
     <string name="i18n_swipe_pad_fullscale" formatted="false">"滿量程半徑"</string>
     <string name="i18n_swipe_pad_sensitivity" formatted="false">"靈敏度"</string>
+    <string name="i18n_swipe_pad_gain" formatted="false">"右搖桿滑動增益"</string>
     <string name="i18n_touchpad_outline_width_0" formatted="true">"觸控板輪廓粗細: %1$d"</string>
     <string name="i18n_travel" formatted="false">"行程"</string>
     <string name="i18n_trigger" formatted="false">"扳機"</string>

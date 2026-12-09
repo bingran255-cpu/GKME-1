@@ -38,8 +38,10 @@ class SwipePadView @JvmOverloads constructor(
     var attackDelayMs: Int = 150
     /** 滑动灵敏度百分比，100 = 满量程 1:1。 */
     var sensitivity: Int = 100
-    /** 满量程半径（占板半径%）：手指从圆心移动到此半径时摇杆到满量程。68≈旧默认。 */
+    /** 满量程半径（占板半径%）：手指从圆心移动到此半径时摇杆到满量程（左摇杆绝对位置用）。68≈旧默认。 */
     var fullScalePercent: Int = 68
+    /** 右摇杆（视角）相对增量灵敏度：本帧拖动像素 × 此值 = 右摇杆推量。300 起步，按需调。 */
+    var gain: Int = 300
 
     var idleOpacity: Int = 100
     var activeOpacity: Int = 100
@@ -57,6 +59,12 @@ class SwipePadView @JvmOverloads constructor(
     private var anchorY = 0f
     private var touching = false
     private var attackHeld = false
+    // 右摇杆（视角）相对增量：以上一帧位置为基准，手指停即回 0、视角停。
+    private var padLastX = 0f
+    private var padLastY = 0f
+    private val padResetRunnable = Runnable {
+        if (touching && side == 1) onStickMoved?.invoke(0, 0)
+    }
 
     private val handler = Handler(Looper.getMainLooper())
     private val attackRunnable = Runnable {
@@ -119,7 +127,13 @@ class SwipePadView @JvmOverloads constructor(
                     handler.removeCallbacks(attackRunnable)
                     handler.postDelayed(attackRunnable, attackDelayMs.toLong())
                 }
-                emitStick(event.x - anchorX, event.y - anchorY)
+                if (side == 1) {
+                    padLastX = event.x
+                    padLastY = event.y
+                    emitRelative(0f, 0f)
+                } else {
+                    emitStick(event.x - anchorX, event.y - anchorY)
+                }
                 invalidate()
                 return true
             }
@@ -127,13 +141,22 @@ class SwipePadView @JvmOverloads constructor(
                 if (touching) {
                     knobX = event.x
                     knobY = event.y
-                    emitStick(event.x - anchorX, event.y - anchorY)
+                    if (side == 1) {
+                        emitRelative(event.x - padLastX, event.y - padLastY)
+                        padLastX = event.x
+                        padLastY = event.y
+                        handler.removeCallbacks(padResetRunnable)
+                        handler.postDelayed(padResetRunnable, 40L)
+                    } else {
+                        emitStick(event.x - anchorX, event.y - anchorY)
+                    }
                     invalidate()
                 }
                 return true
             }
             MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
                 handler.removeCallbacks(attackRunnable)
+                handler.removeCallbacks(padResetRunnable)
                 if (attackHeld) {
                     attackHeld = false
                     onAttackUp?.invoke()
@@ -168,14 +191,23 @@ class SwipePadView @JvmOverloads constructor(
         onStickMoved?.invoke(outX, outY)
     }
 
+    /** 右摇杆（视角）相对增量：把本帧拖动距离按 [gain] 放大驱动右摇杆；手指停即 0、视角停，继续拖才继续转。 */
+    private fun emitRelative(dx: Float, dy: Float) {
+        val outX = (dx * gain).toInt().coerceIn(-32768, 32767).toShort()
+        val outY = (dy * gain).toInt().coerceIn(-32768, 32767).toShort()
+        onStickMoved?.invoke(outX, outY)
+    }
+
     override fun onDetachedFromWindow() {
         super.onDetachedFromWindow()
         handler.removeCallbacks(attackRunnable)
+        handler.removeCallbacks(padResetRunnable)
     }
 
     /** 释放长按攻击（视图被移除/布局刷新时调用）。 */
     fun release() {
         handler.removeCallbacks(attackRunnable)
+        handler.removeCallbacks(padResetRunnable)
         if (attackHeld) {
             attackHeld = false
             onAttackUp?.invoke()
