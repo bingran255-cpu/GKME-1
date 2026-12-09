@@ -54,6 +54,9 @@ data class ButtonPosition(
     val prediction: Boolean = false,
     val deadZone: Int = 0,
     val reverseDeadZone: Int = 0,
+    // 满程触发：摇杆推到满程（归一化幅度≥阈值）时按下该功能键（如 L3=疾跑），离满/抬手松开。0=关。
+    val stickFullTriggerBit: Int = 0,
+    val stickFullTriggerThreshold: Int = 90,
     // 不透明度百分比 (0-100)，100 = 完全不透明
     val idleOpacity: Int = 100,
     val activeOpacity: Int = 100,
@@ -122,6 +125,8 @@ data class ButtonPosition(
     val swipePadFullScale: Int = 68,
     /** 右摇杆（视角）相对增量灵敏度：本帧拖动像素 × 此值 = 右摇杆推量。300 起步，按需调。 */
     val swipePadGain: Int = 300,
+    /** 滑动板外边框形状：0=方（默认，触摸板感），1=圆。 */
+    val swipePadShape: Int = 0,
 ) {
     /** True when this control is painted as a circle (used by touch hit-testing). */
     val isCircleShape: Boolean

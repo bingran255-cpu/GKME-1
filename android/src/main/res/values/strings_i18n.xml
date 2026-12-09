@@ -613,6 +613,10 @@
     <string name="i18n_swipe_pad_fullscale" formatted="false">"Full-scale radius"</string>
     <string name="i18n_swipe_pad_sensitivity" formatted="false">"Sensitivity"</string>
     <string name="i18n_swipe_pad_gain" formatted="false">"Right-stick swipe gain"</string>
+    <string name="i18n_stick_full_trigger" formatted="false">"Full-scale trigger"</string>
+    <string name="i18n_stick_full_trigger_none" formatted="false">"None"</string>
+    <string name="i18n_stick_full_trigger_threshold" formatted="false">"Full-scale threshold"</string>
+    <string name="i18n_swipe_pad_circle" formatted="false">"Round border"</string>
     <string name="i18n_touchpad_outline_width_0" formatted="true">"Touchpad outline width: %1$d"</string>
     <string name="i18n_travel" formatted="false">"Travel"</string>
     <string name="i18n_trigger" formatted="false">"Trigger"</string>

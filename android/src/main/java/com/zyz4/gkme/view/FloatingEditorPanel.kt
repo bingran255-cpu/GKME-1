@@ -1262,6 +1262,52 @@ class FloatingEditorPanel(
             buttonParamsInner.addView(btnRdzRow)
             addHint(buttonParamsInner, R.string.i18n_joystick_deadzone_hint)
 
+            // ── 满程触发（摇杆推满→自动按键，如 L3=疾跑）──
+            val fullTriggerLabels = listOf(
+                context.getString(R.string.i18n_stick_full_trigger_none),
+                "A", "B", "X", "Y", "LB", "RB", "L3", "R3"
+            )
+            val fullTriggerBits = listOf(
+                0, GamepadState.A, GamepadState.B, GamepadState.X, GamepadState.Y,
+                GamepadState.LB, GamepadState.RB, GamepadState.L3, GamepadState.R3
+            )
+            val fullTriggerRow = LinearLayout(context).apply {
+                orientation = LinearLayout.HORIZONTAL
+                layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = (6f * density).toInt() }
+            }
+            val fullTriggerLabel = TextView(context).apply {
+                text = context.getString(R.string.i18n_stick_full_trigger)
+                setTextColor(-0x444445); textSize = 14f
+                gravity = Gravity.CENTER_VERTICAL
+            }
+            fullTriggerRow.addView(fullTriggerLabel, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+            val fullTriggerSpinner = Spinner(context).apply {
+                adapter = ArrayAdapter(context, android.R.layout.simple_spinner_item, fullTriggerLabels).also {
+                    it.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+                }
+                val selIndex = if (button.stickFullTriggerBit == 0) fullTriggerBits.indexOf(GamepadState.L3)
+                    else fullTriggerBits.indexOf(button.stickFullTriggerBit).coerceAtLeast(0)
+                setSelection(selIndex.coerceIn(0, fullTriggerBits.size - 1))
+            }
+            fullTriggerSpinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+                override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
+                    currentButton = currentButton?.copy(stickFullTriggerBit = fullTriggerBits[position])
+                    currentButton?.let { editorListener?.onButtonUpdated(buttonId, it) }
+                }
+                override fun onNothingSelected(parent: AdapterView<*>?) {}
+            }
+            fullTriggerRow.addView(fullTriggerSpinner, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 2f))
+            buttonParamsInner.addView(fullTriggerRow)
+            val fullTriggerThreshold = createSimpleSeekbar(
+                context.getString(R.string.i18n_stick_full_trigger_threshold),
+                button.stickFullTriggerThreshold, 0, 100,
+                { value ->
+                    currentButton = currentButton?.copy(stickFullTriggerThreshold = value)
+                    currentButton?.let { editorListener?.onButtonUpdated(buttonId, it) }
+                }
+            )
+            buttonParamsInner.addView(fullTriggerThreshold)
+
             val tvCurve = TextView(context).apply {
                 text = context.getString(R.string.i18n_sensitivity_curve)
                 setTextColor(-0x444445)
@@ -1344,16 +1390,16 @@ class FloatingEditorPanel(
         }
         // ── 滑动摇杆板（swipe pad）参数 ──
         if (buttonId.substringBefore("_") == com.zyz4.gkme.model.ButtonPosition.SWIPE_PAD_BASE_ID) {
-            val cbLeftStick = CheckBox(context).apply {
-                text = context.getString(R.string.i18n_swipe_pad_left_stick)
+            val cbCircle = CheckBox(context).apply {
+                text = context.getString(R.string.i18n_swipe_pad_circle)
                 setTextColor(-0x444445); textSize = 14f
-                isChecked = button.swipePadSide == 0
+                isChecked = button.swipePadShape == 1
                 setOnCheckedChangeListener { _, isChecked ->
-                    currentButton = currentButton?.copy(swipePadSide = if (isChecked) 0 else 1)
+                    currentButton = currentButton?.copy(swipePadShape = if (isChecked) 1 else 0)
                     currentButton?.let { editorListener?.onButtonUpdated(buttonId, it) }
                 }
             }
-            buttonParamsInner.addView(cbLeftStick, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = (8f * density).toInt() })
+            buttonParamsInner.addView(cbCircle, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = (8f * density).toInt() })
             addHint(buttonParamsInner, R.string.i18n_swipe_pad_hint)
 
             val attackRow = LinearLayout(context).apply {
@@ -1399,26 +1445,6 @@ class FloatingEditorPanel(
                 }
             )
             buttonParamsInner.addView(swipeDelay)
-
-            val swipeFullScale = createSimpleSeekbar(
-                context.getString(R.string.i18n_swipe_pad_fullscale),
-                button.swipePadFullScale, 10, 100,
-                { value ->
-                    currentButton = currentButton?.copy(swipePadFullScale = value)
-                    currentButton?.let { editorListener?.onButtonUpdated(buttonId, it) }
-                }
-            )
-            buttonParamsInner.addView(swipeFullScale)
-
-            val swipeSensitivity = createSimpleSeekbar(
-                context.getString(R.string.i18n_swipe_pad_sensitivity),
-                button.swipePadSensitivity, 0, 300,
-                { value ->
-                    currentButton = currentButton?.copy(swipePadSensitivity = value)
-                    currentButton?.let { editorListener?.onButtonUpdated(buttonId, it) }
-                }
-            )
-            buttonParamsInner.addView(swipeSensitivity)
 
             val swipeGain = createSimpleSeekbar(
                 context.getString(R.string.i18n_swipe_pad_gain),

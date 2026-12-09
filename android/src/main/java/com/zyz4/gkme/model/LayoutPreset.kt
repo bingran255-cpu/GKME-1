@@ -406,6 +406,8 @@ data class LayoutPreset(
             if (baseId in JOYSTICK_IDS) {
                 if (b.joystickSensitivity != 100) m["joystickSensitivity"] = b.joystickSensitivity
                 if (b.touchpadMode) m["touchpadMode"] = b.touchpadMode
+            if (b.stickFullTriggerBit != 0) m["stickFullTriggerBit"] = b.stickFullTriggerBit
+            if (b.stickFullTriggerThreshold != 90) m["stickFullTriggerThreshold"] = b.stickFullTriggerThreshold
                 if (b.deadZone != 0) m["deadZone"] = b.deadZone
                 if (b.reverseDeadZone != 0) m["reverseDeadZone"] = b.reverseDeadZone
                 if (b.sensitivityCurve != null && b.sensitivityCurve!!.isNotEmpty()) {
@@ -449,6 +451,7 @@ data class LayoutPreset(
                 if (b.swipePadSensitivity != 100) m["swipePadSensitivity"] = b.swipePadSensitivity
                 if (b.swipePadFullScale != 68) m["swipePadFullScale"] = b.swipePadFullScale
                 if (b.swipePadGain != 300) m["swipePadGain"] = b.swipePadGain
+                if (b.swipePadShape != 0) m["swipePadShape"] = b.swipePadShape
             }
             // linear trigger fields
             if (b.linearTriggerEnabled) {

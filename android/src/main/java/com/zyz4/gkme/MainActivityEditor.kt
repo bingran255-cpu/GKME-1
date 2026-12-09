@@ -805,7 +805,7 @@ internal fun MainActivity.addControl(entry: CtrlEntry) {
         entry.isSwipePad -> {
             com.zyz4.gkme.view.SwipePadView(a).apply {
                 this.id = View.generateViewId(); tag = id
-                onStickMoved = { sx, sy -> if (side == 0) a.viewModel.onLeftStick(sx, sy) else a.viewModel.onRightStick(sx, sy) }
+                onStickMoved = { sx, sy -> a.viewModel.onRightStick(sx, sy) }
                 onAttackDown = { if (attackBit != 0) { a.viewModel.onButtonDown(attackBit); a.viewModel.triggerHapticPress() } }
                 onAttackUp = { if (attackBit != 0) { a.viewModel.onButtonUp(attackBit); a.viewModel.triggerHapticRelease() } }
             }
@@ -1234,6 +1234,10 @@ internal fun MainActivity.createStandardControlView(pos: ButtonPosition) {
             onStickClickDown = { a.viewModel.onButtonDown(clickBit); a.viewModel.triggerHapticPress() }
             onStickClickUp = { a.viewModel.onButtonUp(clickBit); a.viewModel.triggerHapticRelease() }
             onStickMoved = { sx, sy -> if (isLeft) a.viewModel.onLeftStick(sx, sy) else a.viewModel.onRightStick(sx, sy) }
+            fullTriggerBit = pos.stickFullTriggerBit
+            fullTriggerThreshold = pos.stickFullTriggerThreshold
+            onFullDown = { if (fullTriggerBit != 0) { a.viewModel.onButtonDown(fullTriggerBit); a.viewModel.triggerHapticPress() } }
+            onFullUp = { if (fullTriggerBit != 0) { a.viewModel.onButtonUp(fullTriggerBit); a.viewModel.triggerHapticRelease() } }
             val joystickGyroActivate = pos.gyroActivate
             if (joystickGyroActivate) {
                 onGyroActivateDown = { a.viewModel.onGyroActivateButtonDown() }
@@ -1279,16 +1283,11 @@ internal fun MainActivity.createStandardControlView(pos: ButtonPosition) {
         entry.isSwipePad -> {
             com.zyz4.gkme.view.SwipePadView(a).apply {
                 id = View.generateViewId(); tag = pos.id
-                side = pos.swipePadSide
+                gain = pos.swipePadGain
+                shape = pos.swipePadShape
                 attackBit = pos.swipePadAttackBit
                 attackDelayMs = pos.swipePadAttackDelayMs
-                sensitivity = pos.swipePadSensitivity
-                fullScalePercent = pos.swipePadFullScale
-                gain = pos.swipePadGain
-                idleOpacity = pos.idleOpacity
-                activeOpacity = pos.activeOpacity
-                label = if (pos.swipePadSide == 0) "L" else "R"
-                onStickMoved = { sx, sy -> if (side == 0) a.viewModel.onLeftStick(sx, sy) else a.viewModel.onRightStick(sx, sy) }
+                onStickMoved = { sx, sy -> a.viewModel.onRightStick(sx, sy) }
                 onAttackDown = { if (attackBit != 0) { a.viewModel.onButtonDown(attackBit); a.viewModel.triggerHapticPress() } }
                 onAttackUp = { if (attackBit != 0) { a.viewModel.onButtonUp(attackBit); a.viewModel.triggerHapticRelease() } }
             }

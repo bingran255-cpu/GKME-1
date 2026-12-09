@@ -45,6 +45,13 @@ class JoystickView @JvmOverloads constructor(
     var showDeadZoneIndicator: Boolean = false
     // Max label size in px (from the adaptive icon-size setting); null = sized relative to the cap.
     var labelMaxSizePx: Float? = null
+    /** 满程触发：摇杆推到满程（归一化幅度≥阈值）时按下该功能键（如 L3=疾跑），离满/抬手松开。0=关。 */
+    var fullTriggerBit: Int = 0
+    /** 满程触发阈值（%），归一化摇杆幅度达到此值即触发。默认 90。 */
+    var fullTriggerThreshold: Int = 90
+    var onFullDown: (() -> Unit)? = null
+    var onFullUp: (() -> Unit)? = null
+    private var fullHeld = false
 
     private var centerX = 0f
     private var centerY = 0f
@@ -243,6 +250,7 @@ class JoystickView @JvmOverloads constructor(
             MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
                 isTouching = false
                 isClicking = false
+                if (fullHeld) { fullHeld = false; onFullUp?.invoke() }
                 alpha = idleOpacity.coerceIn(0, 100) / 100f
                 if (touchpadMode) {
                     stopVelocityTracking()
@@ -294,6 +302,23 @@ class JoystickView @JvmOverloads constructor(
         invalidate()
 
         if (maxD > 0f) emitStick(dx, dy, dist, afterCurve) else onStickMoved?.invoke(0, 0)
+        updateFullTrigger(afterCurve)
+    }
+
+    /** 满程触发：归一化幅度达到阈值时按下 [fullTriggerBit]，低于阈值或抬手时松开。 */
+    private fun updateFullTrigger(afterCurve: Float) {
+        if (fullTriggerBit == 0) {
+            if (fullHeld) { fullHeld = false; onFullUp?.invoke() }
+            return
+        }
+        val full = afterCurve >= fullTriggerThreshold / 100f
+        if (full && !fullHeld) {
+            fullHeld = true
+            onFullDown?.invoke()
+        } else if (!full && fullHeld) {
+            fullHeld = false
+            onFullUp?.invoke()
+        }
     }
 
     /** 绝对模式预测：用 history + EMA 速度外推下一帧手指位置，再送入 [moveKnob]。 */
@@ -330,6 +355,7 @@ class JoystickView @JvmOverloads constructor(
         invalidate()
 
         emitStick(vx, vy, speed, afterCurve)
+        updateFullTrigger(afterCurve)
     }
 
     /** 死区 → 反死区 → 灵敏度曲线，输入/输出均为归一化量 (0..1)。 */

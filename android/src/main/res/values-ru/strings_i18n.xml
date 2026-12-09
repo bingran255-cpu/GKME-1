@@ -610,6 +610,10 @@
     <string name="i18n_swipe_pad_fullscale" formatted="false">"Радиус полной амплитуды"</string>
     <string name="i18n_swipe_pad_sensitivity" formatted="false">"Чувствительность"</string>
     <string name="i18n_swipe_pad_gain" formatted="false">"Гейн свайпа (правый стик)"</string>
+    <string name="i18n_stick_full_trigger" formatted="false">"Триггер полного хода"</string>
+    <string name="i18n_stick_full_trigger_none" formatted="false">"Нет"</string>
+    <string name="i18n_stick_full_trigger_threshold" formatted="false">"Порог полного хода"</string>
+    <string name="i18n_swipe_pad_circle" formatted="false">"Круглая рамка"</string>
     <string name="i18n_touchpad_outline_width_0" formatted="true">"Ширина обводки тачпада: %1$d"</string>
     <string name="i18n_travel" formatted="false">"Ход"</string>
     <string name="i18n_trigger" formatted="false">"Триггер"</string>
