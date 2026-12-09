@@ -608,7 +608,7 @@
     <string name="i18n_swipe_pad_left_stick" formatted="false">"Simulate left stick (move)"</string>
     <string name="i18n_swipe_pad_attack" formatted="false">"Hold-press attack"</string>
     <string name="i18n_swipe_pad_delay" formatted="false">"Hold delay (ms)"</string>
-    <string name="i18n_swipe_pad_hint" formatted="false">"Swipe = stick output; hold past delay = attack"</string>
+    <string name="i18n_swipe_pad_hint" formatted="false">"Swipe = aim (right stick); hold = attack; double-tap = right-stick press"</string>
     <string name="i18n_swipe_pad_none" formatted="false">"None"</string>
     <string name="i18n_swipe_pad_fullscale" formatted="false">"Full-scale radius"</string>
     <string name="i18n_swipe_pad_sensitivity" formatted="false">"Sensitivity"</string>

@@ -608,7 +608,7 @@
     <string name="i18n_swipe_pad_left_stick" formatted="false">"模拟左摇杆（移动角色）"</string>
     <string name="i18n_swipe_pad_attack" formatted="false">"长按攻击键"</string>
     <string name="i18n_swipe_pad_delay" formatted="false">"长按延迟 (ms)"</string>
-    <string name="i18n_swipe_pad_hint" formatted="false">"滑动=摇杆输出；按住超过延迟=触发攻击，滑动不中断"</string>
+    <string name="i18n_swipe_pad_hint" formatted="false">"滑动=视角；长按=攻击；双击=右摇杆按下"</string>
     <string name="i18n_swipe_pad_none" formatted="false">"无"</string>
     <string name="i18n_swipe_pad_fullscale" formatted="false">"满量程半径"</string>
     <string name="i18n_swipe_pad_sensitivity" formatted="false">"灵敏度"</string>

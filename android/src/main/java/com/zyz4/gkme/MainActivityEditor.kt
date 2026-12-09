@@ -808,6 +808,8 @@ internal fun MainActivity.addControl(entry: CtrlEntry) {
                 onStickMoved = { sx, sy -> a.viewModel.onRightStick(sx, sy) }
                 onAttackDown = { if (attackBit != 0) { a.viewModel.onButtonDown(attackBit); a.viewModel.triggerHapticPress() } }
                 onAttackUp = { if (attackBit != 0) { a.viewModel.onButtonUp(attackBit); a.viewModel.triggerHapticRelease() } }
+                onRightStickPress = { a.viewModel.onButtonDown(GamepadState.R3); a.viewModel.triggerHapticPress() }
+                onRightStickRelease = { a.viewModel.onButtonUp(GamepadState.R3); a.viewModel.triggerHapticRelease() }
             }
         }
         entry.isDpadPad -> a.createDpadPadView(id)
@@ -1290,6 +1292,8 @@ internal fun MainActivity.createStandardControlView(pos: ButtonPosition) {
                 onStickMoved = { sx, sy -> a.viewModel.onRightStick(sx, sy) }
                 onAttackDown = { if (attackBit != 0) { a.viewModel.onButtonDown(attackBit); a.viewModel.triggerHapticPress() } }
                 onAttackUp = { if (attackBit != 0) { a.viewModel.onButtonUp(attackBit); a.viewModel.triggerHapticRelease() } }
+                onRightStickPress = { a.viewModel.onButtonDown(GamepadState.R3); a.viewModel.triggerHapticPress() }
+                onRightStickRelease = { a.viewModel.onButtonUp(GamepadState.R3); a.viewModel.triggerHapticRelease() }
             }
         }
         entry.isDpadPad -> a.createDpadPadView(pos.id)

@@ -605,7 +605,7 @@
     <string name="i18n_swipe_pad_left_stick" formatted="false">"Stick gauche (déplacement)"</string>
     <string name="i18n_swipe_pad_attack" formatted="false">"Attaque (appui long)"</string>
     <string name="i18n_swipe_pad_delay" formatted="false">"Délai d’appui (ms)"</string>
-    <string name="i18n_swipe_pad_hint" formatted="false">"Glisser = sortie stick ; maintenir au-delà du délai = attaque"</string>
+    <string name="i18n_swipe_pad_hint" formatted="false">"Glisser = vise (stick droit) ; maintenir = attaque ; double-tap = appui stick droit"</string>
     <string name="i18n_swipe_pad_none" formatted="false">"Aucune"</string>
     <string name="i18n_swipe_pad_fullscale" formatted="false">"Rayon de course complète"</string>
     <string name="i18n_swipe_pad_sensitivity" formatted="false">"Sensibilité"</string>

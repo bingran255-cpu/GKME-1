@@ -605,7 +605,7 @@
     <string name="i18n_swipe_pad_left_stick" formatted="false">"Левый стик (движение)"</string>
     <string name="i18n_swipe_pad_attack" formatted="false">"Атака (удержание)"</string>
     <string name="i18n_swipe_pad_delay" formatted="false">"Задержка (ms)"</string>
-    <string name="i18n_swipe_pad_hint" formatted="false">"Свайп = стик; удержить дольше задержки = атака"</string>
+    <string name="i18n_swipe_pad_hint" formatted="false">"Свайп = обзор (правый стик); удерживать = атака; двойной тап = нажатие правого стика"</string>
     <string name="i18n_swipe_pad_none" formatted="false">"Нет"</string>
     <string name="i18n_swipe_pad_fullscale" formatted="false">"Радиус полной амплитуды"</string>
     <string name="i18n_swipe_pad_sensitivity" formatted="false">"Чувствительность"</string>

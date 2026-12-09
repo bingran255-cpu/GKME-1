@@ -10,6 +10,7 @@ import android.os.Looper
 import android.util.AttributeSet
 import android.view.MotionEvent
 import android.view.View
+import kotlin.math.hypot
 import kotlin.math.min
 
 /**
@@ -34,6 +35,9 @@ class SwipePadView @JvmOverloads constructor(
     var onAttackDown: (() -> Unit)? = null
     var onAttackUp: (() -> Unit)? = null
     var onReleased: (() -> Unit)? = null
+    /** 双击 → 右摇杆按下（R3）按下/抬起。 */
+    var onRightStickPress: (() -> Unit)? = null
+    var onRightStickRelease: (() -> Unit)? = null
 
     /** 0 = 不启用长按攻击。 */
     var attackBit: Int = 0
@@ -49,6 +53,10 @@ class SwipePadView @JvmOverloads constructor(
     private var padLastY = 0f
     private var touching = false
     private var attackHeld = false
+    private var firstTapTime = 0L
+    private var firstTapX = 0f
+    private var firstTapY = 0f
+    private var isDoubleClick = false
 
     private val handler = Handler(Looper.getMainLooper())
     private val attackRunnable = Runnable {
@@ -96,6 +104,18 @@ class SwipePadView @JvmOverloads constructor(
                 touching = true
                 padLastX = event.x
                 padLastY = event.y
+                val now = System.currentTimeMillis()
+                if (now - firstTapTime < 300 && firstTapTime > 0 &&
+                    hypot(event.x - firstTapX, event.y - firstTapY) < 30f) {
+                    isDoubleClick = true
+                    onRightStickPress?.invoke()
+                    firstTapTime = 0
+                } else {
+                    isDoubleClick = false
+                    firstTapTime = now
+                    firstTapX = event.x
+                    firstTapY = event.y
+                }
                 if (attackBit != 0) {
                     handler.removeCallbacks(attackRunnable)
                     handler.postDelayed(attackRunnable, attackDelayMs.toLong())
@@ -106,6 +126,7 @@ class SwipePadView @JvmOverloads constructor(
             }
             MotionEvent.ACTION_MOVE -> {
                 if (touching) {
+                    if (hypot(event.x - padLastX, event.y - padLastY) > 20f) firstTapTime = 0
                     emitRelative(event.x - padLastX, event.y - padLastY)
                     padLastX = event.x
                     padLastY = event.y
@@ -122,6 +143,11 @@ class SwipePadView @JvmOverloads constructor(
                     attackHeld = false
                     onAttackUp?.invoke()
                 }
+                if (isDoubleClick) {
+                    isDoubleClick = false
+                    onRightStickRelease?.invoke()
+                }
+                firstTapTime = 0
                 touching = false
                 onStickMoved?.invoke(0, 0)
                 onReleased?.invoke()
@@ -152,6 +178,11 @@ class SwipePadView @JvmOverloads constructor(
             attackHeld = false
             onAttackUp?.invoke()
         }
+        if (isDoubleClick) {
+            isDoubleClick = false
+            onRightStickRelease?.invoke()
+        }
+        firstTapTime = 0
         touching = false
         onStickMoved?.invoke(0, 0)
         invalidate()
