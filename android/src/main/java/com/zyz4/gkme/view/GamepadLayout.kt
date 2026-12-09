@@ -1762,15 +1762,12 @@ class GamepadLayout @JvmOverloads constructor(
                 child.doubleClickEnable = pos.doubleClickEnable
             }
 
-            // SwipePadView-specific properties（改侧边/攻击键/延迟即时生效）
+            // SwipePadView-specific properties（滑动板：增益/形状/攻击键/延迟即时生效）
             if (child is com.zyz4.gkme.view.SwipePadView) {
-                child.side = pos.swipePadSide
+                child.gain = pos.swipePadGain
+                child.shape = pos.swipePadShape
                 child.attackBit = pos.swipePadAttackBit
                 child.attackDelayMs = pos.swipePadAttackDelayMs
-                child.sensitivity = pos.swipePadSensitivity
-                child.idleOpacity = pos.idleOpacity
-                child.activeOpacity = pos.activeOpacity
-                child.label = if (pos.swipePadSide == 0) "L" else "R"
             }
 
             // DpadPadView-specific properties
