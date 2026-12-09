@@ -118,6 +118,8 @@ data class ButtonPosition(
     val swipePadAttackDelayMs: Int = 150,
     /** 滑动灵敏度百分比，100 = 手指位移满量程 1:1。 */
     val swipePadSensitivity: Int = 100,
+    /** 满量程半径（占板半径%）：手指从圆心移动到此半径时摇杆到满量程。68≈旧默认；调小放大（小幅滑动即满量程、越过NMS死区），调大缩小。 */
+    val swipePadFullScale: Int = 68,
 ) {
     /** True when this control is painted as a circle (used by touch hit-testing). */
     val isCircleShape: Boolean

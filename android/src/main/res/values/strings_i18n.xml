@@ -610,6 +610,8 @@
     <string name="i18n_swipe_pad_delay" formatted="false">"Hold delay (ms)"</string>
     <string name="i18n_swipe_pad_hint" formatted="false">"Swipe = stick output; hold past delay = attack"</string>
     <string name="i18n_swipe_pad_none" formatted="false">"None"</string>
+    <string name="i18n_swipe_pad_fullscale" formatted="false">"Full-scale radius"</string>
+    <string name="i18n_swipe_pad_sensitivity" formatted="false">"Sensitivity"</string>
     <string name="i18n_touchpad_outline_width_0" formatted="true">"Touchpad outline width: %1$d"</string>
     <string name="i18n_travel" formatted="false">"Travel"</string>
     <string name="i18n_trigger" formatted="false">"Trigger"</string>

@@ -1283,6 +1283,7 @@ internal fun MainActivity.createStandardControlView(pos: ButtonPosition) {
                 attackBit = pos.swipePadAttackBit
                 attackDelayMs = pos.swipePadAttackDelayMs
                 sensitivity = pos.swipePadSensitivity
+                fullScalePercent = pos.swipePadFullScale
                 idleOpacity = pos.idleOpacity
                 activeOpacity = pos.activeOpacity
                 label = if (pos.swipePadSide == 0) "L" else "R"

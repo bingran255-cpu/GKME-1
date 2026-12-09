@@ -447,6 +447,7 @@ data class LayoutPreset(
                 if (b.swipePadAttackBit != 0) m["swipePadAttackBit"] = b.swipePadAttackBit
                 if (b.swipePadAttackDelayMs != 150) m["swipePadAttackDelayMs"] = b.swipePadAttackDelayMs
                 if (b.swipePadSensitivity != 100) m["swipePadSensitivity"] = b.swipePadSensitivity
+                if (b.swipePadFullScale != 68) m["swipePadFullScale"] = b.swipePadFullScale
             }
             // linear trigger fields
             if (b.linearTriggerEnabled) {

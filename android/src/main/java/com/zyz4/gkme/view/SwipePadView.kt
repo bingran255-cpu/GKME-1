@@ -15,13 +15,11 @@ import kotlin.math.min
 /**
  * 滑动摇杆板（swipe pad）。
  *
- * 与固定摇杆不同：在板上任意位置按下，该点即为圆心；手指相对圆心的位移映射为一根摇杆
- * （左或右，由调用方决定）的轴值。松开回中。
+ * 在板上任意位置按下，该点即为圆心；手指相对圆心的位移映射为一根摇杆（左或右，由调用方决定）
+ * 的轴值（绝对位置模型）。手指停在板上时保持当前推量（GKME 侧不回中），抬手才回中。
  *
- * 长按（按压超过 [attackDelayMs]）会触发一次攻击（[onAttackDown]，保持按住），此时继续滑动
- * 不会松开攻击；手指抬起才 [onAttackUp]。短按（< 延迟）不触发攻击，避免误触。
- *
- * 本视图不关心输出到哪根摇杆：它只回调 [onStickMoved]，左右路由由调用方完成。
+ * 满量程由 [fullScalePercent]（占板半径百分比）与 [sensitivity] 共同决定，可配出"等距"手感：
+ * 手指从圆心移动 [fullScalePercent]% 板半径 + [sensitivity] 放大 = 摇杆满量程。
  */
 class SwipePadView @JvmOverloads constructor(
     context: Context, attrs: AttributeSet? = null, defStyleAttr: Int = 0
@@ -38,8 +36,10 @@ class SwipePadView @JvmOverloads constructor(
     var side: Int = 1
     /** 长按延迟（ms）。 */
     var attackDelayMs: Int = 150
-    /** 滑动灵敏度百分比，100 = 手指位移满量程 1:1。 */
+    /** 滑动灵敏度百分比，100 = 满量程 1:1。 */
     var sensitivity: Int = 100
+    /** 满量程半径（占板半径%）：手指从圆心移动到此半径时摇杆到满量程。68≈旧默认。 */
+    var fullScalePercent: Int = 68
 
     var idleOpacity: Int = 100
     var activeOpacity: Int = 100
@@ -155,7 +155,7 @@ class SwipePadView @JvmOverloads constructor(
 
     private fun emitStick(dx: Float, dy: Float) {
         val dist = hypot(dx, dy)
-        val maxD = baseRadius - knobRadius
+        val maxD = baseRadius * ((fullScalePercent / 100f).coerceIn(0.05f, 1f))
         if (dist == 0f || maxD <= 0f) {
             onStickMoved?.invoke(0, 0)
             return
