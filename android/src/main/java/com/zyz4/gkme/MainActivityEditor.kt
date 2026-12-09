@@ -804,7 +804,7 @@ internal fun MainActivity.addControl(entry: CtrlEntry) {
         }
         entry.isSwipePad -> {
             com.zyz4.gkme.view.SwipePadView(a).apply {
-                id = View.generateViewId(); tag = id
+                this.id = View.generateViewId(); tag = id
                 onStickMoved = { sx, sy -> if (side == 0) a.viewModel.onLeftStick(sx, sy) else a.viewModel.onRightStick(sx, sy) }
                 onAttackDown = { if (attackBit != 0) { a.viewModel.onButtonDown(attackBit); a.viewModel.triggerHapticPress() } }
                 onAttackUp = { if (attackBit != 0) { a.viewModel.onButtonUp(attackBit); a.viewModel.triggerHapticRelease() } }
